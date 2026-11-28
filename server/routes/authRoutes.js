@@ -2,8 +2,10 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const rateLimit = require('express-rate-limit');
 const { getDb } = require('../database');
-const { resolveAuthenticatedAdmin } = require('../middleware/auth');
+const { requireAdminApi, resolveAuthenticatedAdmin } = require('../middleware/auth');
 const { ensureCsrfToken, verifyCsrf } = require('../middleware/csrf');
+
+const BCRYPT_ROUNDS = 12;
 
 const router = express.Router();
 
@@ -108,6 +110,57 @@ router.post('/login', loginLimiter, verifyCsrf, async (req, res, next) => {
         createdAt: user.created_at
       },
       csrfToken
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+/**
+ * Updates the signed-in administrator's password after verifying their current password.
+ */
+router.post('/change-password', requireAdminApi, verifyCsrf, async (req, res, next) => {
+  try {
+    const currentPassword =
+      typeof req.body?.currentPassword === 'string' ? req.body.currentPassword : '';
+    const newPassword =
+      typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
+
+    if (!currentPassword || currentPassword.length > 128) {
+      return res.status(400).json({ error: 'Please enter your current password.' });
+    }
+
+    if (newPassword.length < 8 || newPassword.length > 128) {
+      return res
+        .status(400)
+        .json({ error: 'New password must be between 8 and 128 characters.' });
+    }
+
+    if (currentPassword === newPassword) {
+      return res
+        .status(400)
+        .json({ error: 'New password must be different from your current password.' });
+    }
+
+    const db = getDb();
+    const user = db
+      .prepare('SELECT id, password_hash FROM users WHERE id = ?')
+      .get(req.adminUser.id);
+
+    if (!user) {
+      return res.status(401).json({ error: 'Administrator account not found.' });
+    }
+
+    const matches = await bcrypt.compare(currentPassword, user.password_hash);
+    if (!matches) {
+      return res.status(401).json({ error: 'Current password is incorrect.' });
+    }
+
+    const nextHash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(nextHash, user.id);
+
+    return res.json({
+      message: 'Administrator password updated successfully.'
     });
   } catch (err) {
     return next(err);

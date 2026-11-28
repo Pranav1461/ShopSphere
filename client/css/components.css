@@ -355,7 +355,7 @@
   background-color: var(--bg-surface-muted);
 }
 
-@container (width < 640px) {
+@container (width < 520px) {
   .data-table,
   .data-table thead,
   .data-table tbody,

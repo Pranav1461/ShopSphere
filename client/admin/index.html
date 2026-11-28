@@ -357,9 +357,47 @@
                 </div>
               </dl>
 
-              <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.5rem;">
                 <button type="button" class="btn btn-secondary" data-logout-btn>Sign Out Now</button>
                 <button id="settings-reset-btn" type="button" class="btn btn-danger">Reset Feature Configuration</button>
+              </div>
+
+              <div style="padding-top:1.25rem; border-top:1px solid var(--border-subtle);">
+                <h3 style="font-size:0.98rem; margin-bottom:0.75rem;">Change Administrator Password</h3>
+                <form id="change-password-form" novalidate style="display:flex; flex-direction:column; gap:0.85rem;">
+                  <div class="field">
+                    <label for="current-password">Current Password</label>
+                    <input
+                      id="current-password"
+                      type="password"
+                      class="input"
+                      required
+                      minlength="6"
+                      autocomplete="current-password"
+                      data-error="current-password-error"
+                    >
+                    <div id="current-password-error" class="error-msg">Error: Enter your current password.</div>
+                  </div>
+                  <div class="field">
+                    <label for="new-password">New Password</label>
+                    <span id="new-password-hint" class="field-hint">8 to 128 characters</span>
+                    <input
+                      id="new-password"
+                      type="password"
+                      class="input"
+                      required
+                      minlength="8"
+                      maxlength="128"
+                      autocomplete="new-password"
+                      aria-describedby="new-password-hint"
+                      data-error="new-password-error"
+                    >
+                    <div id="new-password-error" class="error-msg">Error: New password must be between 8 and 128 characters.</div>
+                  </div>
+                  <button id="change-password-btn" type="submit" class="btn btn-primary btn-sm" style="align-self:flex-start;">
+                    Update Password
+                  </button>
+                </form>
               </div>
             </section>
 

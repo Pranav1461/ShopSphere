@@ -1,6 +1,9 @@
+const EventEmitter = require('node:events');
 const { getDb } = require('../database');
 
 const VALID_FLAG_KEY_PATTERN = /^[a-z0-9_]{2,48}$/;
+const flagEvents = new EventEmitter();
+flagEvents.setMaxListeners(100);
 
 /**
  * Formats a raw database row from feature_flags into a clean API object.
@@ -175,6 +178,10 @@ function updateFlag(flagKey, enabled, adminUser) {
     `)
     .get(flagKey);
 
+  if (prevInt !== nextInt) {
+    flagEvents.emit('updated', getPublicFlags());
+  }
+
   return {
     flag: mapFlagRow(updatedRow),
     flags: getAllFlagsAdmin(),
@@ -225,6 +232,10 @@ function resetAllFlags(adminUser) {
   } catch (err) {
     db.exec('ROLLBACK');
     throw err;
+  }
+
+  if (changedCount > 0) {
+    flagEvents.emit('updated', getPublicFlags());
   }
 
   return {
@@ -333,6 +344,7 @@ function getDefaultFlagConfig() {
 }
 
 module.exports = {
+  flagEvents,
   getPublicFlags,
   getAllFlagsAdmin,
   updateFlag,

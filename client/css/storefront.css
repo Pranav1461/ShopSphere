@@ -218,7 +218,12 @@
   background-color: var(--navy-900);
   color: #ffffff;
   border-bottom: 1px solid var(--navy-700);
-  padding-block: 3.25rem;
+  padding: 3.25rem 1rem;
+}
+
+.hero-section > .container,
+.recommendations-section > .container {
+  width: min(76rem, 100%);
 }
 
 .hero-grid {
@@ -590,7 +595,7 @@
 
 /* Recommended Products Section (Feature Flag: recommendations) */
 .recommendations-section {
-  padding: 2.5rem 0 3.25rem;
+  padding: 2.5rem 1rem 3.25rem;
   border-top: 1px solid var(--border-subtle);
   background-color: var(--bg-surface-muted);
 }

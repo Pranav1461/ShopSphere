@@ -188,7 +188,39 @@ test('Full authenticated admin lifecycle: login, CSRF, flag toggle, activity log
   const publicReset = await (await fetch(`${baseUrl}/api/public/flags`)).json();
   assert.equal(publicReset.flags.dark_mode, false);
 
-  // 11. Logout invalidates session
+  // 11. ETag / 304 Not Modified on /api/public/flags
+  const publicRes = await fetch(`${baseUrl}/api/public/flags`);
+  const etag = publicRes.headers.get('etag');
+  assert.ok(etag);
+  const notModifiedRes = await fetch(`${baseUrl}/api/public/flags`, {
+    headers: { 'If-None-Match': etag }
+  });
+  assert.equal(notModifiedRes.status, 304);
+
+  // 12. Change password flow (rejects bad current password, succeeds with valid, restores original)
+  const badPwRes = await fetch(`${baseUrl}/api/auth/change-password`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': csrfToken,
+      Cookie: cookie
+    },
+    body: JSON.stringify({ currentPassword: 'WrongCurrentPassword', newPassword: 'NewAdminPass!2026' })
+  });
+  assert.equal(badPwRes.status, 401);
+
+  const changePwRes = await fetch(`${baseUrl}/api/auth/change-password`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': csrfToken,
+      Cookie: cookie
+    },
+    body: JSON.stringify({ currentPassword: 'TestAdmin!2026', newPassword: 'NewAdminPass!2026' })
+  });
+  assert.equal(changePwRes.status, 200);
+
+  // 13. Logout invalidates session
   const logoutRes = await fetch(`${baseUrl}/api/auth/logout`, {
     method: 'POST',
     headers: {

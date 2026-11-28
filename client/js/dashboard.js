@@ -2,6 +2,7 @@ import {
   apiRequest,
   escapeHtml,
   formatDateTime,
+  initAccessibleFormValidation,
   initDialogClosedByFallback,
   setCsrfToken,
   showToast
@@ -550,6 +551,58 @@ function wireEvents() {
   // Logout buttons (sidebar, drawer, settings)
   document.querySelectorAll('[data-logout-btn]').forEach((btn) => {
     btn.addEventListener('click', handleLogout);
+  });
+
+  // Change password form
+  const changePasswordForm = document.getElementById('change-password-form');
+  initAccessibleFormValidation(changePasswordForm);
+  changePasswordForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!changePasswordForm.checkValidity()) {
+      changePasswordForm.querySelector(':invalid')?.focus();
+      return;
+    }
+
+    const currentPassword = document.getElementById('current-password').value;
+    const newPassword = document.getElementById('new-password').value;
+    const submitBtn = document.getElementById('change-password-btn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Updating...';
+
+    try {
+      const res = await apiRequest('/api/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify({ currentPassword, newPassword })
+      });
+      changePasswordForm.reset();
+      showToast(res.message || 'Password updated.', 'success');
+    } catch (err) {
+      if (!handleAuthError(err)) {
+        showToast(err.message || 'Failed to update password.', 'error');
+      }
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Update Password';
+    }
+  });
+
+  // Keyboard shortcut: '/' focuses active view search box
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+    const targetId =
+      state.activeView === 'flags'
+        ? 'flag-search-input'
+        : state.activeView === 'activity'
+          ? 'activity-search-input'
+          : null;
+    if (targetId) {
+      event.preventDefault();
+      document.getElementById(targetId)?.focus();
+    }
   });
 }
 

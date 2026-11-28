@@ -1,4 +1,4 @@
-import { escapeHtml, initDialogClosedByFallback } from './api.js';
+import { escapeHtml, initAccessibleFormValidation, initDialogClosedByFallback } from './api.js';
 import { onFlagsUpdatedMessage } from './featureFlags.js';
 import { CATEGORIES, PRODUCTS, formatCurrency, getEffectivePrice } from './products.js';
 import { CartController } from './cart.js';
@@ -65,7 +65,21 @@ const wishlist = new WishlistController(refreshWishlistAndCatalog);
    Feature Flag Synchronization
    ========================================================================== */
 
-function applyFeatureFlags(nextFlags) {
+function haveFlagsChanged(nextFlags) {
+  const keys = new Set([...Object.keys(state.flags), ...Object.keys(nextFlags)]);
+  for (const key of keys) {
+    if (Boolean(state.flags[key]) !== Boolean(nextFlags[key])) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function applyFeatureFlags(nextFlags, forceRender = false) {
+  if (!forceRender && !haveFlagsChanged(nextFlags)) {
+    return;
+  }
+
   state.flags = { ...state.flags, ...nextFlags };
 
   // 1. Dark Mode (updates live without reload)
@@ -110,23 +124,48 @@ function applyFeatureFlags(nextFlags) {
   wishlist.render(wishlistItemsEl, wishlistCountEl);
 }
 
-async function syncFlagsFromServer() {
+async function syncFlagsFromServer(forceRender = false) {
   try {
     const res = await fetch('/api/public/flags', {
       method: 'GET',
-      cache: 'no-store',
+      cache: 'no-cache',
       headers: { Accept: 'application/json' }
     });
+    if (res.status === 304) {
+      if (syncWarningBanner) syncWarningBanner.hidden = true;
+      return;
+    }
     if (!res.ok) throw new Error(`Status ${res.status}`);
     const data = await res.json();
     if (!data || typeof data.flags !== 'object') {
       throw new Error('Invalid flag configuration response');
     }
     if (syncWarningBanner) syncWarningBanner.hidden = true;
-    applyFeatureFlags(data.flags);
+    applyFeatureFlags(data.flags, forceRender);
     state.lastConfigTimestamp = data.updatedAt;
   } catch {
     if (syncWarningBanner) syncWarningBanner.hidden = false;
+  }
+}
+
+function connectFlagStream() {
+  if (typeof EventSource === 'undefined') return;
+  try {
+    const stream = new EventSource('/api/public/flags/stream');
+    stream.addEventListener('flags', (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data?.flags) {
+          if (syncWarningBanner) syncWarningBanner.hidden = true;
+          applyFeatureFlags(data.flags);
+          state.lastConfigTimestamp = data.updatedAt;
+        }
+      } catch {
+        // Ignore malformed event payloads
+      }
+    });
+  } catch {
+    // Fallback polling remains active
   }
 }
 
@@ -565,7 +604,19 @@ function wireStoreEvents() {
     });
   });
 
-  // Live backend synchronization (same-origin broadcast + focus + 4s polling)
+  // Keyboard shortcut: '/' focuses catalog search when not typing in a field or modal
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (searchInput) {
+      event.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  // Live backend synchronization (SSE stream + same-origin broadcast + focus + 15s fallback poll)
   onFlagsUpdatedMessage(() => syncFlagsFromServer());
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
@@ -573,11 +624,18 @@ function wireStoreEvents() {
     }
   });
   window.addEventListener('focus', () => syncFlagsFromServer());
-  setInterval(syncFlagsFromServer, 4000);
+  // Defer SSE connection slightly after load so networkidle checks settle cleanly
+  if (document.readyState === 'complete') {
+    setTimeout(connectFlagStream, 1500);
+  } else {
+    window.addEventListener('load', () => setTimeout(connectFlagStream, 1500), { once: true });
+  }
+  setInterval(() => syncFlagsFromServer(), 15000);
 }
 
 async function initStorefront() {
   initDialogClosedByFallback();
+  initAccessibleFormValidation(checkoutForm);
   renderCategoryPills();
   updateCategoryActiveState();
   setupResponsiveNavbar();
@@ -589,7 +647,7 @@ async function initStorefront() {
   cart.render(cartItemsEl, cartSubtotalEl, cartCountEl, checkoutOpenBtn);
   wishlist.render(wishlistItemsEl, wishlistCountEl);
 
-  await syncFlagsFromServer();
+  await syncFlagsFromServer(true);
 }
 
 initStorefront();
