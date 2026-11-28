@@ -1,0 +1,249 @@
+/* ==========================================================================
+   ShopSphere Base Styles & Design System Tokens
+   ========================================================================== */
+
+:root {
+  /* Deliberate color palette: Deep Navy, Warm Ivory, Muted Teal, Terracotta Coral */
+  --navy-950: #0b1422;
+  --navy-900: #0f1b2d;
+  --navy-800: #16253b;
+  --navy-700: #223654;
+  --navy-600: #334a6b;
+
+  --ivory-50: #faf8f5;
+  --ivory-100: #f3efe8;
+  --ivory-200: #e7e1d6;
+
+  --teal-700: #0b5d56;
+  --teal-600: #0f766e;
+  --teal-500: #0d6b63;
+  --teal-400: #2dd4bf;
+  --teal-100: #dff4f1;
+
+  --coral-600: #a83f27;
+  --coral-500: #b8492f;
+  --coral-100: #fbeae5;
+
+  --amber-700: #92400e;
+  --amber-100: #fef3c7;
+
+  --green-700: #15803d;
+  --green-500: #22c55e;
+  --green-100: #dcfce7;
+
+  --red-700: #b91c1c;
+  --red-100: #fee2e2;
+
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #dfe4ec;
+
+  /* Default light theme semantic tokens */
+  --bg-page: var(--ivory-50);
+  --bg-surface: #ffffff;
+  --bg-surface-muted: var(--ivory-100);
+  --bg-elevated: #ffffff;
+  --bg-header: var(--navy-900);
+  --bg-sidebar: var(--navy-900);
+
+  --text-primary: var(--navy-900);
+  --text-secondary: var(--slate-600);
+  --text-muted: var(--slate-500);
+  --text-on-dark: #f8fafc;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: var(--slate-200);
+  --border-strong: var(--slate-300);
+
+  --accent-primary: var(--teal-600);
+  --accent-primary-hover: var(--teal-700);
+  --accent-soft: var(--teal-100);
+  --promo-bg: var(--coral-600);
+  --promo-soft: var(--coral-100);
+
+  --status-enabled-bg: var(--green-100);
+  --status-enabled-text: var(--green-700);
+  --status-disabled-bg: #eef2f6;
+  --status-disabled-text: var(--slate-600);
+  --status-danger-bg: var(--red-100);
+  --status-danger-text: var(--red-700);
+
+  --shadow-xs: 0 1px 2px rgba(15, 27, 45, 0.06);
+  --shadow-sm: 0 2px 6px rgba(15, 27, 45, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 27, 45, 0.12);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --focus-ring: 2px solid var(--teal-600);
+  --scrollbar-track: #ece8e0;
+  --scrollbar-thumb: #6b7788;
+
+  color-scheme: light;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent-primary);
+}
+
+/* Explicit dark theme tokens controlled by Dark Mode feature flag */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-page: #0c1624;
+  --bg-surface: #132033;
+  --bg-surface-muted: #182940;
+  --bg-elevated: #1b2d47;
+  --bg-header: #08101c;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-accent: #071316;
+
+  --border-subtle: #253852;
+  --border-strong: #354c6e;
+
+  --accent-primary: #2dd4bf;
+  --accent-primary-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --promo-bg: #a83f27;
+  --promo-soft: rgba(217, 107, 79, 0.22);
+
+  --status-enabled-bg: rgba(34, 197, 94, 0.16);
+  --status-enabled-text: #86efac;
+  --status-disabled-bg: rgba(148, 163, 184, 0.16);
+  --status-disabled-text: #cbd5e1;
+  --status-danger-bg: rgba(239, 68, 68, 0.16);
+  --status-danger-text: #fca5a5;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.5);
+
+  --focus-ring: 2px solid var(--teal-400);
+  --scrollbar-track: #0f1b2d;
+  --scrollbar-thumb: #4b617d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  caret-color: var(--accent-primary);
+  min-height: 100dvh;
+}
+
+::selection {
+  background-color: rgba(15, 118, 110, 0.2);
+  color: var(--text-primary);
+}
+
+:root[data-theme='dark'] ::selection {
+  background-color: rgba(45, 212, 191, 0.26);
+  color: #f8fafc;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus indicators */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility keeping content in the accessibility tree */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.625rem 1rem;
+  background-color: var(--navy-900);
+  color: #ffffff;
+  border: 2px solid var(--teal-400);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

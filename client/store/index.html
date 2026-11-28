@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>ShopSphere | Modern Curated Storefront</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/storefront.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <a href="#store-main" class="skip-link visually-hidden">Skip to storefront content</a>
+
+  <!-- Feature Flag: flash_sale -->
+  <div id="flash-sale-banner" class="promo-banner" role="region" aria-label="Seasonal Promotion">
+    <div class="promo-banner-inner container">
+      <span class="promo-pill">Member Event</span>
+      <span>Save 15% across our demonstration catalog when Flash Sale is enabled.</span>
+      <a href="#catalog-section" class="promo-link">Browse Catalog</a>
+    </div>
+  </div>
+
+  <!-- Storefront Header & Adaptive Navigation -->
+  <header id="site-header" class="site-header">
+    <div id="header-inner" class="header-inner container">
+      <a href="/" class="site-logo">
+        <span class="brand-mark-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </span>
+        <span>ShopSphere</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary categories">
+        <button
+          id="menu-button"
+          class="btn btn-sm menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><button type="button" class="nav-cat-btn" data-nav-category="All" aria-current="true">All</button></li>
+          <li><button type="button" class="nav-cat-btn" data-nav-category="Electronics">Electronics</button></li>
+          <li><button type="button" class="nav-cat-btn" data-nav-category="Fashion">Fashion</button></li>
+          <li><button type="button" class="nav-cat-btn" data-nav-category="Accessories">Accessories</button></li>
+          <li><button type="button" class="nav-cat-btn" data-nav-category="Home & Living">Home &amp; Living</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Feature Flag: wishlist -->
+        <button id="wishlist-open-btn" type="button" class="header-action-btn" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="header-action-label">Wishlist</span>
+          <span id="wishlist-count" class="count-pill">0</span>
+        </button>
+
+        <button id="cart-open-btn" type="button" class="header-action-btn" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="header-action-label">Cart</span>
+          <span id="cart-count" class="count-pill">0</span>
+        </button>
+
+        <a href="/admin/login" class="header-action-btn">
+          <span class="header-action-label">Admin</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="store-main" tabindex="-1">
+    <!-- Subtle network sync warning (hidden unless backend is unreachable) -->
+    <div id="sync-warning-banner" class="container" style="padding-top:1rem;" hidden>
+      <div class="alert alert-error" role="alert">
+        <span>Unable to refresh live feature flags from the server. Displaying last known configuration.</span>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-heading" class="hero-title">Everyday Hardware &amp; Carry, Configured Live.</h1>
+          <p class="hero-copy">
+            ShopSphere pairs an architectural storefront with live feature flag controls, so themes,
+            product layouts, promotions, wishlists, and recommendations adapt in real time.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog-section" class="btn btn-primary">Shop Collection</a>
+            <a href="#recommendations-section" class="btn btn-secondary">View Picks</a>
+          </div>
+          <p class="hero-demo-note">
+            Demonstration catalog: sample items, pricing, and simulated checkout only.
+          </p>
+        </div>
+        <div class="hero-visual">
+          <img src="/assets/hero-showcase.svg" alt="ShopSphere curated electronics and accessories showcase" width="480" height="360">
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="catalog-section" class="catalog-section container" aria-labelledby="catalog-heading">
+      <div class="section-heading-row">
+        <div>
+          <h2 id="catalog-heading">Product Catalog</h2>
+          <p id="catalog-result-count">Showing 10 of 10 demo products</p>
+        </div>
+        <span id="layout-mode-badge" class="layout-indicator">Standard Grid</span>
+      </div>
+
+      <div class="store-controls">
+        <div id="category-pills" class="category-pills" role="group" aria-label="Filter products by category"></div>
+
+        <div class="store-search-wrap">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <label for="store-search-input" class="visually-hidden">Search products</label>
+            <input id="store-search-input" type="search" class="input" placeholder="Search products or categories...">
+          </div>
+
+          <label for="store-sort-select" class="visually-hidden">Sort products</label>
+          <select id="store-sort-select" class="select sort-select">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- Feature Flag: recommendations -->
+    <section id="recommendations-section" class="recommendations-section" aria-labelledby="recommendations-heading">
+      <div class="container">
+        <div class="section-heading-row">
+          <div>
+            <h2 id="recommendations-heading">Recommended for You</h2>
+            <p>Selected top-rated items from our demonstration product&nbsp;catalog.</p>
+          </div>
+          <span class="badge badge-category">Curated Selection</span>
+        </div>
+        <div id="recommendations-grid" class="recommendations-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="site-logo" style="margin-bottom:0.65rem;">ShopSphere</div>
+          <p style="font-size:0.875rem; max-width:24rem;">
+            Full-stack demonstration e-commerce platform built with Vanilla JS, Express, and SQLite
+            for live feature flag&nbsp;management.
+          </p>
+        </div>
+        <div>
+          <div class="footer-heading">Storefront</div>
+          <ul class="footer-links">
+            <li><a href="#catalog-section">Catalog</a></li>
+            <li><a href="#recommendations-section">Recommendations</a></li>
+            <li><a href="/admin/login">Administrator Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Demo Notice</div>
+          <ul class="footer-links">
+            <li><span>Sample products &amp; pricing only</span></li>
+            <li><span>Simulated checkout (no payments)</span></li>
+            <li><span>Real-time SQLite feature flags</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>ShopSphere Platform &mdash; Academic Demonstration</span>
+        <span>Synchronized with SQLite Feature Flag Service</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer (<dialog>) -->
+  <dialog id="cart-dialog" class="drawer-modal" aria-labelledby="cart-title" closedby="any">
+    <div class="modal-header">
+      <h1 id="cart-title">Shopping Cart</h1>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Close cart" data-close-dialog="cart-dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <button id="checkout-open-btn" type="button" class="btn btn-primary" style="width:100%;">
+        Proceed to Simulated Checkout
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Wishlist Drawer (<dialog>) -->
+  <dialog id="wishlist-dialog" class="drawer-modal" aria-labelledby="wishlist-title" closedby="any">
+    <div class="modal-header">
+      <h1 id="wishlist-title">Saved Wishlist</h1>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Close wishlist" data-close-dialog="wishlist-dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div id="wishlist-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-secondary" style="width:100%;" data-close-dialog="wishlist-dialog">
+        Continue Shopping
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Simulated Checkout Modal (<dialog>) — Never collects real payment info -->
+  <dialog id="checkout-dialog" class="modal" aria-labelledby="checkout-title" closedby="any">
+    <div class="modal-header">
+      <h1 id="checkout-title">Simulated Checkout</h1>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Close checkout" data-close-dialog="checkout-dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="checkout-summary" class="alert alert-info"></div>
+
+      <form id="checkout-form" style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="field">
+          <label for="checkout-name">Full Name (Demo Only)</label>
+          <input id="checkout-name" type="text" class="input" required minlength="2" autocomplete="name" placeholder="Jordan Taylor" autofocus>
+        </div>
+        <div class="field">
+          <label for="checkout-email">Confirmation Email (Demo Only)</label>
+          <input id="checkout-email" type="email" class="input" required autocomplete="email" placeholder="jordan@example.com">
+        </div>
+        <p class="field-hint">
+          No credit card or real payment information is collected in this demonstration checkout.
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+          <button type="button" class="btn btn-secondary" data-close-dialog="checkout-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary">Place Demo Order</button>
+        </div>
+      </form>
+
+      <div id="checkout-success" hidden>
+        <div class="alert alert-info" style="margin-bottom:1rem;">
+          <span id="checkout-confirmation-text"></span>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" data-close-dialog="checkout-dialog">
+          Done
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Feature Flag: ai_assistant (Simulated Rule-Based Assistant) -->
+  <aside id="assistant-shell" class="assistant-shell" aria-label="Simulated shopping assistant">
+    <section id="assistant-panel" class="card assistant-panel" aria-labelledby="assistant-heading" hidden>
+      <div class="assistant-header">
+        <div>
+          <h2 id="assistant-heading">Shopping Assistant</h2>
+          <div class="assistant-subtitle">Simulated Rule-Based Demo</div>
+        </div>
+        <button id="assistant-close" type="button" class="btn btn-ghost btn-icon" aria-label="Close assistant" style="color:#ffffff;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="assistant-messages" class="assistant-messages" aria-live="polite"></div>
+
+      <div class="assistant-quick-prompts" aria-label="Suggested questions">
+        <button type="button" class="prompt-chip" data-assistant-prompt="Top rated products">Top rated</button>
+        <button type="button" class="prompt-chip" data-assistant-prompt="Items under $80">Under $80</button>
+        <button type="button" class="prompt-chip" data-assistant-prompt="Flash sale info">Flash sale</button>
+        <button type="button" class="prompt-chip" data-assistant-prompt="Shipping and returns">Shipping</button>
+      </div>
+
+      <form id="assistant-form" class="assistant-form">
+        <label for="assistant-input" class="visually-hidden">Ask the shopping assistant</label>
+        <input id="assistant-input" type="text" class="input" placeholder="Ask about products or shipping..." autocomplete="off">
+        <button type="submit" class="btn btn-primary btn-sm">Send</button>
+      </form>
+    </section>
+
+    <button
+      id="assistant-launcher"
+      type="button"
+      class="btn btn-primary assistant-launcher"
+      aria-expanded="false"
+      aria-controls="assistant-panel"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Shopping Help</span>
+    </button>
+  </aside>
+
+  <!-- Product Quick-View Modal (<dialog>) -->
+  <dialog id="product-detail-dialog" class="modal" style="width:min(42rem, calc(100dvw - 2rem));" aria-labelledby="quickview-title" closedby="any">
+    <div class="modal-header">
+      <h1 id="quickview-title">Product Details</h1>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Close product details" data-close-dialog="product-detail-dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div id="quickview-body" class="modal-body"></div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/js/store.js"></script>
+</body>
+</html>

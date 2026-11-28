@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+server/database/shopsphere.db
+
+# Logs and OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db

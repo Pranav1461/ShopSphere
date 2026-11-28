@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#efeae1"/>
+  <ellipse cx="200" cy="246" rx="92" ry="11" fill="#d9d1c3"/>
+  <!-- Lamp glow cone -->
+  <polygon points="164,132 232,132 268,240 128,240" fill="#fef3c7" opacity="0.65"/>
+  <!-- Base & stem -->
+  <rect x="150" y="230" width="100" height="14" rx="7" fill="#0f1b2d"/>
+  <path d="M214 230L238 148L192 92" stroke="#16253b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="238" cy="148" r="7" fill="#c2593f"/>
+  <!-- Shade -->
+  <path d="M150 132L192 84L224 108L204 132Z" fill="#0f766e" stroke="#0f1b2d" stroke-width="3"/>
+</svg>

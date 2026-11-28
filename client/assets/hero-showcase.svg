@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <rect width="480" height="360" rx="14" fill="#16253b"/>
+  <rect x="28" y="28" width="424" height="304" rx="10" fill="#1d304c" stroke="#2c4469"/>
+  <!-- Minimal architectural product stage -->
+  <rect x="64" y="246" width="352" height="14" rx="7" fill="#0f1b2d"/>
+  <!-- Left: Headphones -->
+  <g transform="translate(88, 92)">
+    <path d="M22 76C22 36 52 10 86 10C120 10 150 36 150 76" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round"/>
+    <rect x="10" y="68" width="28" height="58" rx="12" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
+    <rect x="134" y="68" width="28" height="58" rx="12" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
+    <rect x="30" y="76" width="10" height="42" rx="5" fill="#0b1422"/>
+    <rect x="132" y="76" width="10" height="42" rx="5" fill="#0b1422"/>
+  </g>
+  <!-- Center: Smart Watch -->
+  <g transform="translate(274, 72)">
+    <rect x="24" y="0" width="38" height="36" rx="6" fill="#334a6b"/>
+    <rect x="24" y="132" width="38" height="36" rx="6" fill="#334a6b"/>
+    <rect x="8" y="30" width="70" height="108" rx="18" fill="#0b1422" stroke="#94a3b8" stroke-width="3"/>
+    <rect x="16" y="40" width="54" height="88" rx="12" fill="#16253b"/>
+    <circle cx="43" cy="84" r="20" stroke="#2dd4bf" stroke-width="4" stroke-dasharray="92 34"/>
+    <path d="M43 72V84L52 89" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Accent badge -->
+  <rect x="64" y="54" width="124" height="24" rx="4" fill="#0f766e"/>
+  <text x="126" y="70" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">DEMO CATALOG</text>
+</svg>

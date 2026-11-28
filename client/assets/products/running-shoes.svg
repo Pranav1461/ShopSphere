@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#f3efe7"/>
+  <ellipse cx="200" cy="226" rx="138" ry="13" fill="#dcd5c8"/>
+  <!-- Midsole -->
+  <path d="M74 188C118 194 214 196 322 184C334 182 336 204 322 208C228 220 112 220 74 208C64 204 66 188 74 188Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M72 206C124 218 226 220 324 206L320 214C224 226 126 226 76 214Z" fill="#0f766e"/>
+  <!-- Upper -->
+  <path d="M84 186L108 118C124 128 144 132 162 114L188 134C226 154 276 156 318 176C326 180 324 186 316 186C222 194 128 192 84 186Z" fill="#0f1b2d"/>
+  <!-- Accent stripe & laces -->
+  <path d="M150 176L210 144L224 152L172 182Z" fill="#c2593f"/>
+  <path d="M178 122L194 114M190 132L206 124M204 142L218 134" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+</svg>

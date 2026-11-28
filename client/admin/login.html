@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Admin Sign In | ShopSphere</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <a href="#login-main" class="skip-link visually-hidden">Skip to sign in form</a>
+
+  <div class="login-shell">
+    <aside class="login-brand-panel" aria-label="ShopSphere platform information">
+      <a href="/" class="brand-mark" style="color:#ffffff;">
+        <span class="brand-mark-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </span>
+        <span>ShopSphere</span>
+      </a>
+
+      <div class="login-brand-copy">
+        <h1>Feature Flag Control Plane</h1>
+        <p>
+          Manage live storefront capabilities, visual layouts, and promotional controls
+          backed by SQLite persistence and server-side session security.
+        </p>
+        <ul class="security-checklist">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Bcrypt password verification &amp; HttpOnly session cookies</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>CSRF-protected administrative mutations</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            <span>Immutable audit logging for every flag change</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="login-brand-footer">
+        <span>ShopSphere Administration</span>
+        <span>Private Access Only</span>
+      </div>
+    </aside>
+
+    <main id="login-main" class="login-form-panel" tabindex="-1">
+      <div class="card login-card">
+        <div class="login-card-header">
+          <h2>Administrator Sign In</h2>
+          <p class="muted">Enter your administrator credentials to access the dashboard.</p>
+        </div>
+
+        <div id="login-error-banner" class="alert alert-error" role="alert" hidden style="margin-bottom: 1rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="login-error-text"></span>
+        </div>
+
+        <form id="admin-login-form" class="login-form" novalidate>
+          <div class="field">
+            <label for="email">Administrator Email</label>
+            <span id="email-hint" class="field-hint">Format: name@shopsphere.local</span>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="input"
+              required
+              autocomplete="email"
+              aria-describedby="email-hint"
+              data-error="email-error"
+              placeholder="admin@shopsphere.local"
+            >
+            <div id="email-error" class="error-msg">Error: Enter a valid administrator email address.</div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <span id="password-hint" class="field-hint">Minimum 6 characters</span>
+            <div class="password-input-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                class="input"
+                required
+                minlength="6"
+                autocomplete="current-password"
+                aria-describedby="password-hint"
+                data-error="password-error"
+              >
+              <button
+                id="toggle-password-btn"
+                type="button"
+                class="password-toggle-btn"
+                aria-pressed="false"
+                aria-label="Show password"
+              >Show</button>
+            </div>
+            <div id="password-error" class="error-msg">Error: Enter your administrator password (at least 6 characters).</div>
+          </div>
+
+          <button id="login-submit-btn" type="submit" class="btn btn-primary" style="width:100%; margin-top:0.25rem;">
+            Sign in to Dashboard
+          </button>
+        </form>
+
+        <div class="login-meta-links">
+          <span>No public sign-up</span>
+          <a href="/">Return to Storefront</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

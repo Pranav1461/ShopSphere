@@ -1,0 +1,29 @@
+{
+  "name": "shopsphere",
+  "version": "1.0.0",
+  "description": "ShopSphere full-stack e-commerce platform with secure feature flag management",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node --watch server/app.js",
+    "init-db": "node server/scripts/init-db.js",
+    "create-admin": "node server/scripts/create-admin.js",
+    "test": "node server/tests/run-tests.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "feature-flags",
+    "express",
+    "sqlite",
+    "vanilla-js"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0"
+  }
+}

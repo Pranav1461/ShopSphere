@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#eceff3"/>
+  <ellipse cx="200" cy="244" rx="84" ry="10" fill="#d2d8e2"/>
+  <!-- Aluminum stand -->
+  <rect x="148" y="226" width="104" height="12" rx="4" fill="#64748b"/>
+  <path d="M212 226L196 154" stroke="#475569" stroke-width="12" stroke-linecap="round"/>
+  <!-- Phone -->
+  <rect x="154" y="64" width="84" height="148" rx="14" fill="#0f1b2d" stroke="#334a6b" stroke-width="3"/>
+  <rect x="162" y="76" width="68" height="124" rx="8" fill="#16253b"/>
+  <rect x="174" y="96" width="44" height="10" rx="3" fill="#2dd4bf"/>
+  <rect x="174" y="114" width="32" height="8" rx="3" fill="#475569"/>
+  <rect x="174" y="138" width="44" height="36" rx="5" fill="#0f766e"/>
+</svg>
